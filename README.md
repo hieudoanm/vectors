@@ -315,6 +315,7 @@ its own README and `AGENTS.md` with build and contribution notes.
 
 Contributions, bug reports, and feature suggestions are welcome.
 
+- [CONTRIBUTING.md](CONTRIBUTING.md) — contribution workflow and conventions
 - [README for the module](crates/vectors-core/README.md) — library API and feature flags
 - [README for the CLI](crates/vectors-cli/README.md) — flags, server, MCP, and the measurement harness
 - [README for the landing page](packages/landing/README.md) — Next.js development
@@ -331,6 +332,16 @@ default and `--features raster` builds must stay green, and `cargo build
 --target wasm32-unknown-unknown` must keep working. In `crates/vectors-cli` both the
 default and `--features eval` test suites must stay green.
 
+## MCP server
+
+`vectors mcp serve` speaks newline-delimited JSON-RPC on stdio and advertises
+a `vectors_trace` tool for agent clients. `vectors mcp serve --http
+127.0.0.1:8080` also accepts `--http <addr>` (and `--token <token>`, or the
+`MCP_AUTH_TOKEN` environment variable) to serve the same MCP surface over
+streamable HTTP at `http://<addr>/mcp` — the transport used by ChatGPT
+connectors and remote Claude clients. When a token is configured, every
+request must carry `Authorization: Bearer <token>`.
+
 ## Call to Action
 
 **[Get Started](#get-started)** — build the CLI and convert your first image in under a minute.
@@ -338,11 +349,3 @@ default and `--features eval` test suites must stay green.
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
-
-### Streamable HTTP
-
-`vectors mcp serve --http 127.0.0.1:8080` also accepts `--http <addr>` (and `--token <token>`, or the
-`MCP_AUTH_TOKEN` environment variable) to serve the same MCP surface over
-streamable HTTP at `http://<addr>/mcp` — the transport used by ChatGPT
-connectors and remote Claude clients. When a token is configured, every
-request must carry `Authorization: Bearer <token>`.
