@@ -6,7 +6,15 @@ VS Code packages it contains **no** tracing code — it shells out to the
 `vectors` CLI (`Worktree::which`, else auto-downloads the matching
 `cli-vectors-*` release asset via `zed::download_file`).
 
-## Layout
+## Commands
+
+```bash
+make build     # wasm32-wasip2 build
+make package   # -> download/extension-zed-vectors.tar.gz
+make lint && make format
+```
+
+## Structure
 
 | Path             | Holds                                             |
 | ---------------- | ------------------------------------------------- |
@@ -16,7 +24,7 @@ VS Code packages it contains **no** tracing code — it shells out to the
 | `Makefile`       | `build` / `package` / `lint` / `format` / `clean` |
 | `download/`      | `extension-zed-vectors.tar.gz` release artifact   |
 
-## Rules
+## Conventions
 
 - Build target is **`wasm32-wasip2`** (not `wasip1`, not
   `wasm32-unknown-unknown`). `make build`/`make package` handle it.
@@ -29,3 +37,8 @@ VS Code packages it contains **no** tracing code — it shells out to the
   removes `run_slash_command`, migrate to an MCP/context-server surface.
 - Release asset name is fixed: `extension-zed-vectors.tar.gz` (CI uploads
   `download/*` as the `vectors-zed` artifact).
+
+## Validation
+
+`make build` clean on `wasm32-wasip2`; `Cargo.lock` committed and unchanged
+unless deps change.

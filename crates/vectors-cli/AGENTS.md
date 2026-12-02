@@ -21,14 +21,14 @@ cargo fmt --all -- --check
 The `eval` feature is local to this crate. It gates `src/eval/`, `src/commands/`,
 and `tests/eval.rs`; it no longer turns on a feature in `vectors`.
 
-## Layout
+## Structure
 
 | Path                     | Holds                                                   |
 | ------------------------ | ------------------------------------------------------- |
 | `src/lib.rs`             | The support crate: exports the modules below            |
 | `src/args.rs`            | The clap `Cli`, `Command`, and `Detail` definitions     |
 | `src/options.rs`         | Flags → `TraceConfig`, `Detail` floor, `render_options` |
-| `src/bin/vectors.rs`      | Dispatch, I/O, exit codes                               |
+| `src/bin/vectors.rs`     | Dispatch, I/O, exit codes                               |
 | `src/debug.rs`           | `--debug-dir` per-stage PNG/SVG artefacts               |
 | `src/server/`            | axum routes, request/response types, decoding           |
 | `src/mcp.rs`, `src/mcp/` | Newline-delimited JSON-RPC MCP server                   |
@@ -47,37 +47,41 @@ and `tests/eval.rs`; it no longer turns on a feature in `vectors`.
 Keep `main` returning `ExitCode`; a helper returning `Ok(false)` means "baseline
 regression", which becomes exit 1.
 
-## Conversion routing
+## Conventions
+
+### Conversion routing
 
 The extension of the output decides the format, not a flag:
 
-| Input        | Output           | Behaviour                                      |
-| ------------ | ---------------- | ---------------------------------------------- |
-| PNG/JPEG     | `.svg`           | Trace the raster and serialise                 |
-| PNG/JPEG     | omitted          | Trace; print SVG to stdout (composable)        |
-| PNG/JPEG     | `.png`           | Trace to SVG, then rasterize at the requested size |
-| SVG          | `.png`           | Parse the document and rasterize               |
-| SVG          | anything else    | Error: rendering needs a `.png` output         |
+| Input    | Output        | Behaviour                                          |
+| -------- | ------------- | -------------------------------------------------- |
+| PNG/JPEG | `.svg`        | Trace the raster and serialise                     |
+| PNG/JPEG | omitted       | Trace; print SVG to stdout (composable)            |
+| PNG/JPEG | `.png`        | Trace to SVG, then rasterize at the requested size |
+| SVG      | `.png`        | Parse the document and rasterize                   |
+| SVG      | anything else | Error: rendering needs a `.png` output             |
 
 PNG never goes to stdout: without an output path, size/background flags are a
 `Config` error rather than silently ignored. Extension checks are
 case-insensitive (`LOGO.PNG` works).
 
-## Flags that matter for rendering
+### Flags that matter for rendering
 
-| Flag                 | Meaning                                                          |
-| -------------------- | ---------------------------------------------------------------- |
-| `--width PX`         | Target width; alone it scales an SVG proportionally              |
-| `--height PX`        | Target height; together with width it sets the exact grid        |
-| `--background COLOR` | Opaque backdrop under transparent pixels (default: keep alpha)   |
-| `--quiet`            | Suppress the stderr summary                                      |
-| `--precision N`      | Decimal places in the *SVG*; unrelated to PNG size               |
+| Flag                 | Meaning                                                        |
+| -------------------- | -------------------------------------------------------------- |
+| `--width PX`         | Target width; alone it scales an SVG proportionally            |
+| `--height PX`        | Target height; together with width it sets the exact grid      |
+| `--background COLOR` | Opaque backdrop under transparent pixels (default: keep alpha) |
+| `--quiet`            | Suppress the stderr summary                                    |
+| `--precision N`      | Decimal places in the _SVG_; unrelated to PNG size             |
 
 `--width 0` / `--height 0` is rejected by `render_options` before allocation.
 The tracing flags (`--colors`, `--detail`, …) are irrelevant for SVG input but
 still parse, because clap treats them as global.
 
-## Tests
+## Validation
+
+### Tests
 
 Integration tests call the library exactly as the binary does. When adding CLI
 behaviour, add the test to the file that names the surface
@@ -87,7 +91,7 @@ parser tests live next to the flags in `src/args.rs`.
 Temp paths use `std::env::temp_dir()` with a unique tag, matching the existing
 tests.
 
-## Known sharp edges
+### Known sharp edges
 
 - **`Dockerfile` is stale.** It copies `Cargo.toml` alone and expects a
   self-contained crate, but this package depends on `../vectors-core`. The binary and

@@ -5,7 +5,7 @@ with the `vectors` wasm build, download the result. Ships as **two variants**:
 MV3 (`dist/v3`, Chrome/Edge/Firefox≥109) and MV2 (`dist/v2`, Firefox/legacy
 Chrome).
 
-## Layout
+## Structure
 
 | Path                         | Holds                                                         |
 | ---------------------------- | ------------------------------------------------------------- |
@@ -61,3 +61,8 @@ pnpm run format  # prettier
 - `web-ext lint --source-dir dist/v2` should stay at 0 errors/warnings; v3 will
   always warn about Firefox-incompatible APIs (offscreen, service worker) — that
   is expected, v2 is the Firefox build.
+
+## Validation
+
+`make typecheck` + `pnpm run lint` clean; `web-ext lint --source-dir dist/v2` at
+0 errors/warnings.

@@ -1,4 +1,22 @@
-# AGENTS.md
+# AGENTS.md — vectors
+
+Image-to-SVG tracer: Rust library (`vectors-core`, wasm target) + CLI
+(`vectors-cli`) + editor/browser extensions + Next.js landing page.
+
+## Structure
+
+- `crates/vectors-core` — tracing pipeline library (wasm32 target)
+- `crates/vectors-cli` — `vectors` binary, HTTP/MCP servers, eval harness
+- `packages/extensions/{browser,vscode,zed,jetbrains}` — editor extensions
+- `packages/landing` — Next.js static-export site → GitHub Pages
+- `packages/app` — landing converter app (wasm)
+
+## Commands
+
+```bash
+cargo build --workspace && cargo test --workspace
+pnpm install && pnpm typecheck && pnpm lint && pnpm build
+```
 
 ## Conventions
 
@@ -32,3 +50,7 @@ Inter comes from `next/font` `className` on `<html>`; smooth scroll uses
 classes emitted by `lib/docs.ts`, never custom CSS. Inline `style={{}}` is only
 for genuinely dynamic values.
 
+## Validation
+
+`cargo test --workspace` + `cargo clippy --workspace --all-targets -- -D
+warnings` clean; per-package checks in each `AGENTS.md`.

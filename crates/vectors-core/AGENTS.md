@@ -31,31 +31,33 @@ Both feature sets must be green. A default `cargo build` must compile without
 Use `--release` for anything timed. Debug builds of the tracer are several times
 slower and are not representative.
 
-## Layout
+## Structure
 
 Source order mirrors the pipeline. A file in the wrong directory is the bug.
 
-| Path            | Holds                                                       |
-| --------------- | ----------------------------------------------------------- |
-| `src/core/`     | `Raster`, `Rgba`, geometry, `Error`                         |
-| `src/preprocess/` | Denoise, threshold, median-cut quantisation, `LabelMap` |
-| `src/segment/`  | 8-connected flood fill, `Region`, parent/child hierarchy |
-| `src/contour/`  | Boundary edges, chaining, corner detection, Douglas–Peucker, Schneider fitting |
-| `src/vector/`   | `VectorImage`, SVG serialisation, stacking layers |
-| `src/render/`   | SVG → raster/PNG (`raster` feature)                         |
+| Path              | Holds                                                                          |
+| ----------------- | ------------------------------------------------------------------------------ |
+| `src/core/`       | `Raster`, `Rgba`, geometry, `Error`                                            |
+| `src/preprocess/` | Denoise, threshold, median-cut quantisation, `LabelMap`                        |
+| `src/segment/`    | 8-connected flood fill, `Region`, parent/child hierarchy                       |
+| `src/contour/`    | Boundary edges, chaining, corner detection, Douglas–Peucker, Schneider fitting |
+| `src/vector/`     | `VectorImage`, SVG serialisation, stacking layers                              |
+| `src/render/`     | SVG → raster/PNG (`raster` feature)                                            |
 
 There is no `tests/` directory; integration tests live in `crates/vectors-cli`.
 
-## Feature flags
+## Conventions
 
-| Feature  | Enables                | Rule                                           |
-| -------- | ---------------------- | ---------------------------------------------- |
-| `raster` | `resvg`, `src/render/` | All SVG rendering goes through `src/render/`.  |
+### Feature flags
+
+| Feature  | Enables                | Rule                                          |
+| -------- | ---------------------- | --------------------------------------------- |
+| `raster` | `resvg`, `src/render/` | All SVG rendering goes through `src/render/`. |
 
 Do not reference `resvg` outside `src/render/`. A tracer-only build must not
 link it.
 
-## What lives in `crates/vectors-cli`
+### What lives in `crates/vectors-cli`
 
 These used to be modules here. Keep them there:
 
@@ -71,7 +73,7 @@ These used to be modules here. Keep them there:
 The library exposes everything they need: `trace`, `to_svg`, `Raster`,
 `TraceConfig`, `SvgOptions`, `Rgba`, `Error`, and the public modules.
 
-## Public API
+### Public API
 
 `src/lib.rs` is the contract: `trace`, `to_svg`, `Raster`, `SvgOptions`,
 `TraceConfig`, `Rgba`, the geometry types, `VectorImage`, and the `raster`
@@ -79,7 +81,7 @@ additions. Keep existing exports stable; add alongside rather than renaming.
 `VectorImage` deliberately knows nothing about SVG, so a second output format is
 a new serialiser, not a change to the tracer.
 
-## The rules that actually get broken
+### The rules that actually get broken
 
 **The pipeline is one-way.** No stage reaches backwards. If a later stage needs
 an earlier value, pass it as an argument.
@@ -100,7 +102,7 @@ a decode failure.
 **Comments explain why.** Names carry the what. Files ≤ 200 lines, functions
 ≤ 30.
 
-## SVG → PNG (`src/render/`)
+### SVG → PNG (`src/render/`)
 
 The inverse direction: an SVG string (authored or emitted) becomes straight-alpha
 pixels and then an RGBA PNG.
@@ -129,7 +131,9 @@ PNG encoding is the only thing `image` does here; parsing and drawing belong to
 `resvg`. A new output format gets a sibling encoder, not a rewrite of the
 renderer.
 
-## Tests
+## Validation
+
+### Tests
 
 Unit tests live in `#[cfg(test)] mod tests` at the bottom of the file they cover.
 Name tests as the contract:
@@ -144,7 +148,7 @@ measure it, add the case to the golden suite in `crates/vectors-cli` instead of
 inventing a unit test. New feature-gated code needs a test in both feature
 configurations when practical.
 
-## Known sharp edges
+### Known sharp edges
 
 - Documentation at the repository root (`docs/`) predates the move to
   `crates/vectors-core`; some paths in it are stale. Trust this file and the source.

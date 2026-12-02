@@ -7,7 +7,14 @@ Like the Zed extension it contains **no** tracing code — the
 `Vectors → Convert Image to SVG` action shells out to the `vectors` CLI
 (path configurable in Settings → Tools → vectors).
 
-## Layout
+## Commands
+
+```bash
+./gradlew buildPlugin test koverVerify   # kover gate: 80% line+branch
+./gradlew runIde                          # sandbox IDE for manual testing
+```
+
+## Structure
 
 | Path                                                   | Holds                                                      |
 | ------------------------------------------------------ | ---------------------------------------------------------- |
@@ -20,7 +27,7 @@ Like the Zed extension it contains **no** tracing code — the
 | `src/main/kotlin/com/vectors/idea/actions/`            | `ConvertImageToSvgAction` (IDE-bound, excluded from kover) |
 | `build/distributions/`                                 | `vectors-jetbrains-<version>.zip` plugin artifact          |
 
-## Rules
+## Conventions
 
 - IDE target is IntelliJ IDEA Community **2024.3**, Kotlin JVM toolchain 21,
   Gradle wrapper 9.9.2 — keep in sync with `mars/extensions/jetbrains`.
@@ -32,3 +39,7 @@ Like the Zed extension it contains **no** tracing code — the
   the `buildPlugin` output before upload).
 - Run `./gradlew test koverVerify` before committing; `runIde` launches a
   sandbox IDE for manual testing.
+
+## Validation
+
+`./gradlew test koverVerify` passes (80% line+branch, UI classes excluded).

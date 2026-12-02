@@ -14,7 +14,7 @@ pnpm lint         # eslint
 pnpm package      # → build/vectors-0.0.1.vsix
 ```
 
-## Layout
+## Structure
 
 - `src/extension.ts` — the whole extension: command registration, image pick
   (active editor or open dialog), wasm trace, save next to source (save dialog
@@ -23,7 +23,9 @@ pnpm package      # → build/vectors-0.0.1.vsix
   `@vectors/core` is bundled, `vectors_bg.wasm` is copied to `dist/`
 - `dist/` — build output (gitignored); `main` points here
 
-## Gotchas
+## Conventions
+
+### Gotchas
 
 - Wasm init uses `initSync(bytes)` — never the default `init()`, which would try
   `fetch(new URL('vectors_bg.wasm', import.meta.url))` and fail in the CJS
@@ -33,3 +35,7 @@ pnpm package      # → build/vectors-0.0.1.vsix
   bundled, and npm can't resolve `workspace:*`), and the `--out` dir must exist
   first (`mkdir -p build`).
 - `@types/vscode` must not exceed `engines.vscode` or vsce fails.
+
+## Validation
+
+`pnpm typecheck` + `pnpm lint` clean; `pnpm package` produces a valid `.vsix`.
