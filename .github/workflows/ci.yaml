@@ -47,6 +47,25 @@ jobs:
           cargo test --locked
           cargo test --locked --features eval
 
+  cli-audit:
+    name: CLI - Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Audit dependencies
+        # The Cargo workspace lives in crates/ (Cargo.toml + Cargo.lock).
+        uses: rustsec/audit-check@v2.0.0
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          working-directory: crates
+
   cli-build:
     name: CLI - Build (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
