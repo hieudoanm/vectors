@@ -1,7 +1,7 @@
 .turbo/
 node_modules/
 zip/
-crates/target/
+/target/
 
 # macOS
 .DS_Store

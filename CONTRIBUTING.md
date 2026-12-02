@@ -19,7 +19,7 @@ git clone https://github.com/hieudoanm/vectors.git
 cd vectors
 
 # CLI
-cd crates && cargo build --release
+cargo build --release
 
 # Everything (workspace)
 pnpm install && pnpm build
@@ -30,7 +30,6 @@ Requires Rust 1.88+; Node.js 26.12.1 and pnpm 12.15.0 for the landing page.
 ## Checks
 
 ```bash
-cd crates
 cargo fmt --all -- --check
 cargo clippy --all-targets -- -D warnings
 cargo test --locked

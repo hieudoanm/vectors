@@ -20,4 +20,4 @@ wasm:
 build-wasm:
 	cargo build --release --target wasm32-unknown-unknown
 	cargo install wasm-bindgen-cli --version 0.2.130 --locked
-	wasm-bindgen --target web --out-dir pkg ../target/wasm32-unknown-unknown/release/vectors.wasm
+	wasm-bindgen --target web --out-dir pkg ../../target/wasm32-unknown-unknown/release/vectors.wasm

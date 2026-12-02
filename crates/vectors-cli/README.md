@@ -19,7 +19,7 @@ full walkthrough.
 
 ```bash
 cargo build --release
-# binary at ../target/release/vectors (the workspace target)
+# binary at ../../target/release/vectors (the workspace target)
 ```
 
 Requires stable Rust 1.88 or newer.

@@ -9,12 +9,12 @@
 
 ```sh
 git clone https://github.com/hieudoanm/vectors.git
-cd vectors/crates/vectors-cli
-cargo build --release
-../target/release/vectors --help
+cd vectors
+cargo build --release -p vectors-cli
+./target/release/vectors --help
 ```
 
-The binary lands at `crates/target/release/vectors`.
+The binary lands at `target/release/vectors`.
 
 ## Prebuilt binary
 

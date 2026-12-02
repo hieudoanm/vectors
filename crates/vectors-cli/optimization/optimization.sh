@@ -6,7 +6,7 @@ ORIG="$ROOT/original"
 PNG="$ROOT/png"
 SVG="$ROOT/svg"
 TEST="$ROOT/test"
-VECTORS="${VECTORS:-$ROOT/../../target/release/vectors}"
+VECTORS="${VECTORS:-$ROOT/../../../target/release/vectors}"
 MAX_EDGE="${MAX_EDGE:-1024}"
 
 if [ ! -x "$VECTORS" ]; then

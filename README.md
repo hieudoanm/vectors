@@ -115,12 +115,12 @@ The inverse direction, SVG → PNG, parses the document with `resvg`, draws it s
 
 ```sh
 git clone https://github.com/hieudoanm/vectors.git
-cd vectors/crates/vectors-cli
-cargo build --release
-../target/release/vectors --help
+cd vectors
+cargo build --release -p vectors-cli
+./target/release/vectors --help
 ```
 
-The release binary lands at `crates/target/release/vectors` (the workspace target). A prebuilt `vectors`
+The release binary lands at `target/release/vectors` (the workspace target). A prebuilt `vectors`
 binary is also attached to the rolling [`latest`](https://github.com/hieudoanm/vectors/releases/tag/latest)
 release — install it with `scripts/install.sh` (or `scripts/install-local.sh` to build from source):
 
@@ -283,8 +283,8 @@ cargo run --release --features eval -- sweep tests/golden/images colors 2 4 8 16
 | `packages/extensions/jetbrains` | JetBrains plugin (Kotlin): right-click an image → **Convert Image to SVG** via the `vectors` CLI.                                                   |
 | `docs/`                         | Architecture, roadmap, packaging, and design notes.                                                                                                 |
 
-The Rust crates share a Cargo workspace rooted at `crates/`; run `cargo` commands
-from `crates/` to build or test the whole workspace. Each crate and package has
+The Rust crates share a Cargo workspace rooted at the repository root; run `cargo` commands
+from the root to build or test the whole workspace. Each crate and package has
 its own README and `AGENTS.md` with build and contribution notes.
 
 ## Use Cases
