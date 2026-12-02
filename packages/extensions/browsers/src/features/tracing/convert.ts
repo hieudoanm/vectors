@@ -2,8 +2,8 @@
 // page CORS via host permissions) and run the vectors wasm tracer.
 
 import init, { WasmRaster, WasmTraceConfig, trace } from '@vectors/core';
-import { log } from './log.js';
-import type { ConvertResponse } from './util.js';
+import { log } from '../../shared/logger.js';
+import type { ConvertResponse } from '../../shared/util.js';
 
 let ready: Promise<unknown> | null = null;
 const ensureWasm = () => {

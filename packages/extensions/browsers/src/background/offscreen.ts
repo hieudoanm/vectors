@@ -1,9 +1,9 @@
 // Offscreen document (MV3): answers conversion requests from the service
 // worker. All real work lives in convert.ts.
 
-import { convertImage } from './convert.js';
-import { log } from './log.js';
-import type { ConvertResponse } from './util.js';
+import { convertImage } from '../features/tracing/convert.js';
+import { log } from '../shared/logger.js';
+import type { ConvertResponse } from '../shared/util.js';
 
 chrome.runtime.onMessage.addListener(
   (

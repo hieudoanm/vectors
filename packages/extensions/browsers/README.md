@@ -12,12 +12,12 @@ loadable extension to `dist/`.
 - `public/manifest.json` — MV3, `contextMenus` + `offscreen` + `downloads` +
   `notifications`, `host_permissions: <all_urls>` so the extension can fetch
   image bytes cross-origin.
-- `src/background.ts` — service worker: registers the **Convert to SVG
+- `src/background/index.ts` — service worker: registers the **Convert to SVG
   (vectors)** context menu, routes clicks to the offscreen document, downloads
   the result.
-- `src/offscreen.ts` — fetches the image bytes, runs `WasmRaster` + `trace` from
-  `@vectors/core` (rewritten to `./pkg/vectors.js` in `dist/` since the
-  extension has no bundler), returns the SVG string.
+- `src/background/offscreen.ts` — fetches the image bytes, runs `WasmRaster` +
+  `trace` from `@vectors/core` (rewritten to `./pkg/vectors.js` in `dist/` since
+  the extension has no bundler), returns the SVG string.
 - `pkg/` — generated wasm-bindgen output (**not committed**; run `make sync`).
 
 ## Develop

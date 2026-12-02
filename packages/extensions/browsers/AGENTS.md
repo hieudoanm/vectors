@@ -7,23 +7,24 @@ Chrome).
 
 ## Structure
 
-| Path                         | Holds                                                         |
-| ---------------------------- | ------------------------------------------------------------- |
-| `src/background.ts`          | MV3 service worker: context menu, offscreen routing, download |
-| `src/background-mv2.ts`      | MV2 background page: same flow, downloads via anchor click    |
-| `src/offscreen.ts`           | MV3 offscreen document message listener                       |
-| `src/content.ts`             | Content script: reports nearest image on `contextmenu`        |
-| `src/dom.ts`                 | `findImageSrc` — BFS parent/child/sibling image search (≤3)   |
-| `src/convert.ts`             | Shared fetch + `WasmRaster` + `trace` path                    |
-| `src/util.ts`                | `ConvertResponse`, `fileNameFor`                              |
-| `public/manifest/v2          | v3/`                                                          | Per-variant manifests |
-| `public/offscreen.html`      | MV3 offscreen document shell                                  |
-| `public/background-mv2.html` | MV2 background page shell                                     |
-| `public/icons/`              | 16–128 px PNGs (generated from the brand mark)                |
-| `pkg/`                       | Generated wasm-bindgen output (gitignored, `make sync`)       |
-| `.build/`                    | `tsc` output before variant assembly (gitignored)             |
-| `dist/v2`, `dist/v3`         | Loadable extensions (gitignored)                              |
-| `download/`                  | Packaged `vectors-v{2,3}.{zip,xpi,crx}` (gitignored)          |
+| Path                          | Holds                                                         |
+| ----------------------------- | ------------------------------------------------------------- |
+| `src/background/index.ts`     | MV3 service worker: context menu, offscreen routing, download |
+| `src/background/mv2.ts`       | MV2 background page: same flow, downloads via anchor click    |
+| `src/background/offscreen.ts` | MV3 offscreen document message listener                       |
+| `src/content/index.ts`        | Content script: reports nearest image on `contextmenu`        |
+| `src/content/dom.ts`          | `findImageSrc` — BFS parent/child/sibling image search (≤3)   |
+| `src/features/tracing/`       | `convert.ts` — shared fetch + `WasmRaster` + `trace` path     |
+| `src/shared/`                 | `logger.ts`, `util.ts` (`ConvertResponse`, `fileNameFor`)     |
+| `src/test-utils/`             | `chrome.ts` WebExtension API mock for vitest                  |
+| `public/manifest/v2           | v3/`                                                          | Per-variant manifests |
+| `public/offscreen.html`       | MV3 offscreen document shell                                  |
+| `public/background-mv2.html`  | MV2 background page shell                                     |
+| `public/icons/`               | 16–128 px PNGs (generated from the brand mark)                |
+| `pkg/`                        | Generated wasm-bindgen output (gitignored, `make sync`)       |
+| `.build/`                     | `tsc` output before variant assembly (gitignored)             |
+| `dist/v2`, `dist/v3`          | Loadable extensions (gitignored)                              |
+| `download/`                   | Packaged `vectors-v{2,3}.{zip,xpi,crx}` (gitignored)          |
 
 ## Commands
 
@@ -40,15 +41,15 @@ pnpm run format  # prettier
 ## Conventions
 
 - TypeScript only; `tsc` emits ES modules into `.build/` (`rootDir: src`).
-- `convert.ts` imports `@vectors/core` (workspace) for types; `make build`
-  rewrites the specifier to `./pkg/vectors.js` in every emitted file because the
-  extension has no bundler — keep that perl line in the Makefile if the import
-  path changes.
+- `features/tracing/convert.ts` imports `@vectors/core` (workspace) for types;
+  `make build` rewrites the specifier to `./pkg/vectors.js` in every emitted
+  file because the extension has no bundler — keep that perl line in the
+  Makefile if the import path changes.
 - The menu shows on `image` + `page` contexts. When the click misses the `<img>`
-  itself, `content.ts` finds the nearest image within 4 DOM hops
+  itself, `content/index.ts` finds the nearest image within 4 DOM hops
   (parent/child/sibling BFS in `dom.ts`) and the background maps it per tab;
   `info.srcUrl` still wins when present.
-- MV2 has no service worker/offscreen API: `background-mv2.ts` runs inside a
+- MV2 has no service worker/offscreen API: `background/mv2.ts` runs inside a
   persistent background _page_ and downloads via `URL.createObjectURL` +
   `<a download>`; MV3 keeps the service-worker → offscreen-document split.
 - `public/` files are copied per-variant — only put files in a variant's

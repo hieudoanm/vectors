@@ -1,5 +1,10 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { chromeMock, fire, installChrome, resetChrome } from './chrome.js';
+import {
+  chromeMock,
+  fire,
+  installChrome,
+  resetChrome,
+} from '../test-utils/chrome.js';
 
 installChrome();
 
@@ -8,7 +13,7 @@ const download = chromeMock.downloads.download as ReturnType<typeof vi.fn>;
 const notify = chromeMock.notifications.create as ReturnType<typeof vi.fn>;
 
 beforeAll(async () => {
-  await import('../background.js');
+  await import('./index.js');
 });
 
 beforeEach(() => {

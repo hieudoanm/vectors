@@ -1,9 +1,14 @@
 // @vitest-environment jsdom
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { convertImage } from '../convert.js';
-import { chromeMock, fire, installChrome, resetChrome } from './chrome.js';
+import { convertImage } from '../features/tracing/convert.js';
+import {
+  chromeMock,
+  fire,
+  installChrome,
+  resetChrome,
+} from '../test-utils/chrome.js';
 
-vi.mock('../convert.js', () => ({
+vi.mock('../features/tracing/convert.js', () => ({
   convertImage: vi.fn(),
 }));
 
@@ -15,7 +20,7 @@ const notify = chromeMock.notifications.create as ReturnType<typeof vi.fn>;
 beforeAll(async () => {
   URL.createObjectURL = vi.fn(() => 'blob:mock-url');
   URL.revokeObjectURL = vi.fn();
-  await import('../background-mv2.js');
+  await import('./mv2.js');
 });
 
 beforeEach(() => {

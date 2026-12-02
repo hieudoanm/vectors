@@ -1,6 +1,10 @@
 // @vitest-environment jsdom
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { chromeMock, installChrome, resetChrome } from './chrome.js';
+import {
+  chromeMock,
+  installChrome,
+  resetChrome,
+} from '../test-utils/chrome.js';
 
 installChrome();
 
@@ -8,7 +12,7 @@ const sendMessage = chromeMock.runtime.sendMessage as ReturnType<typeof vi.fn>;
 
 beforeAll(async () => {
   sendMessage.mockResolvedValue({ ok: true });
-  await import('../content.js');
+  await import('./index.js');
 });
 
 beforeEach(() => {

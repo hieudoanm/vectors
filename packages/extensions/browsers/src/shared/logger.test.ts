@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { log } from '../log.js';
+import { log } from './logger.js';
 
 describe('log', () => {
   afterEach(() => {

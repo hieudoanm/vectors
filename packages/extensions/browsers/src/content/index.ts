@@ -5,7 +5,7 @@
 // itself (where `info.srcUrl` would be empty).
 
 import { findImageSrc } from './dom.js';
-import { log } from './log.js';
+import { log } from '../shared/logger.js';
 
 document.addEventListener('contextmenu', (event) => {
   const srcUrl = findImageSrc(event.target, 4);

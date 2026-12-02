@@ -1,12 +1,12 @@
-// MV2 background page (Firefox / legacy Chrome): no service worker or
-// offscreen API exists, so the page itself fetches the image, runs the wasm
-// tracer, and downloads the SVG through an anchor click.
+// MV3 service worker: owns the context menu, routes conversion work to the
+// offscreen document (which has DOM + WebAssembly), and saves the result.
 
-import { convertImage } from './convert.js';
-import { log } from './log.js';
-import { fileNameFor } from './util.js';
+import { log } from '../shared/logger.js';
+import { fileNameFor } from '../shared/util.js';
+import type { ConvertResponse } from '../shared/util.js';
 
 const MENU_ID = 'vectors-convert-to-svg';
+const OFFSCREEN_URL = 'offscreen.html';
 
 // Last image the content script found near a right-click, per tab. Lets the
 // menu work when the click lands on a wrapper element instead of the <img>.
@@ -42,6 +42,16 @@ chrome.tabs.onRemoved.addListener((tabId: number) => {
   imageByTab.delete(tabId);
 });
 
+const ensureOffscreen = async (): Promise<void> => {
+  const existing = await chrome.offscreen.hasDocument();
+  if (existing) return;
+  await chrome.offscreen.createDocument({
+    url: OFFSCREEN_URL,
+    reasons: ['BLOBS'],
+    justification: 'Run the vectors WebAssembly tracer and create SVG blobs.',
+  });
+};
+
 const notify = (message: string): void => {
   chrome.notifications.create({
     type: 'basic',
@@ -51,17 +61,6 @@ const notify = (message: string): void => {
   });
 };
 
-const downloadSvg = (svg: string, filename: string): void => {
-  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 10_000);
-};
-
 chrome.contextMenus.onClicked.addListener(
   async (info: chrome.contextMenus.OnClickData, tab?: chrome.tabs.Tab) => {
     if (info.menuItemId !== MENU_ID) return;
@@ -69,16 +68,28 @@ chrome.contextMenus.onClicked.addListener(
       info.srcUrl ?? (tab?.id != null ? imageByTab.get(tab.id) : undefined);
     if (!srcUrl) return;
     log.info('menu click', srcUrl);
+
     try {
-      const response = await convertImage(srcUrl);
-      if (!response.ok || !response.svg) {
-        log.warn('conversion failed', response.error ?? 'no svg');
-        notify(response.error ?? 'Conversion failed.');
+      await ensureOffscreen();
+      log.debug('offscreen ready, sending convert request');
+      const response = (await chrome.runtime.sendMessage({
+        type: 'vectors:convert',
+        srcUrl,
+      })) as ConvertResponse | undefined;
+      if (!response?.ok || !response.svg) {
+        log.warn('conversion failed', response?.error ?? 'no response');
+        notify(response?.error ?? 'Conversion failed.');
         return;
       }
       const filename = fileNameFor(srcUrl, tab?.url);
+      const dataUrl =
+        'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(response.svg);
       log.info('downloading', filename);
-      downloadSvg(response.svg, filename);
+      await chrome.downloads.download({
+        url: dataUrl,
+        filename,
+        saveAs: false,
+      });
       log.info('download started', filename);
     } catch (err) {
       log.error(

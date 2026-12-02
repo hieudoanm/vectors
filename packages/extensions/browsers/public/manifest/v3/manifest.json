@@ -1,12 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "Vectors — Image to SVG",
+  "name": "Vectors \u2014 Image to SVG",
   "version": "0.0.1",
-  "description": "Right-click any PNG or JPEG and convert it to SVG with the vectors tracer — fully offline.",
+  "description": "Right-click any PNG or JPEG and convert it to SVG with the vectors tracer \u2014 fully offline.",
   "permissions": ["contextMenus", "offscreen", "downloads", "notifications"],
   "host_permissions": ["<all_urls>"],
   "background": {
-    "service_worker": "background.js",
+    "service_worker": "background/index.js",
     "type": "module"
   },
   "icons": {
@@ -29,7 +29,7 @@
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["content.js"],
+      "js": ["content/index.js"],
       "run_at": "document_idle"
     }
   ]
