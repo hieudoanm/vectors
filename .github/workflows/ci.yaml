@@ -148,19 +148,19 @@ jobs:
         run: pnpm install
 
       - name: Package extension
-        working-directory: packages/extensions/browser
+        working-directory: packages/extensions/browsers
         run: make package
 
       - name: Prefix artifact names
         run: |
-          cd packages/extensions/browser/download
+          cd packages/extensions/browsers/download
           for f in *; do mv "$f" "extension-browser-$f"; done
 
       - name: Upload extension artifacts
         uses: actions/upload-artifact@v7.0.2
         with:
           name: extension-browser
-          path: packages/extensions/browser/download/*
+          path: packages/extensions/browsers/download/*
           if-no-files-found: error
           retention-days: 7
 

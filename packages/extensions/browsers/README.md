@@ -23,7 +23,7 @@ loadable extension to `dist/`.
 ## Develop
 
 ```sh
-cd packages/extensions/browser
+cd packages/extensions/browsers
 pnpm install
 make build-wasm   # rebuild wasm in crates/vectors-core, then sync (or `make sync` if pkg/ is current)
 make build        # tsc + assemble dist/
@@ -34,7 +34,7 @@ pnpm run format   # prettier
 Then load it unpacked:
 
 1. `chrome://extensions` → enable **Developer mode**
-2. **Load unpacked** → select `packages/extensions/browser/dist`
+2. **Load unpacked** → select `packages/extensions/browsers/dist`
 3. Right-click any PNG/JPEG → **Convert to SVG (vectors)** → the `.svg`
    downloads
 

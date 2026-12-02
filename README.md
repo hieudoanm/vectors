@@ -137,7 +137,7 @@ release — install it with `scripts/install.sh` (or `scripts/install-local.sh` 
 
 The same tracer ships as editor and browser extensions:
 
-- [Browser extension](packages/extensions/browser/README.md) — right-click a
+- [Browser extension](packages/extensions/browsers/README.md) — right-click a
   PNG/JPEG → **Convert to SVG**; Firefox (MV2
   [`.xpi`](https://github.com/hieudoanm/vectors/releases/download/latest/extension-browser-vectors-v2.xpi))
   and Chrome/Edge (MV3
@@ -277,7 +277,7 @@ cargo run --release --features eval -- sweep tests/golden/images colors 2 4 8 16
 | `crates/vectors-core`           | Core Rust library: pipeline, SVG serializer, SVG → PNG renderer. Builds for `wasm32-unknown-unknown`.                                               |
 | `crates/vectors-cli`            | The `vectors` binary and its surfaces: clap parsing, flag mapping, file I/O, HTTP server, MCP server, debug artefacts, and the measurement harness. |
 | `packages/landing`              | Next.js landing page + in-browser converter (tracer via `@vectors/core` wasm); static export deployed to GitHub Pages.                              |
-| `packages/extensions/browser`   | Manifest V3 extension: right-click a PNG/JPEG, trace it to SVG with the same wasm build, download the result.                                       |
+| `packages/extensions/browsers`  | Manifest V3 extension: right-click a PNG/JPEG, trace it to SVG with the same wasm build, download the result.                                       |
 | `packages/extensions/vscode`    | VS Code extension: **Vectors: Convert Image to SVG** command traces a PNG/JPEG to SVG with the same wasm build.                                     |
 | `packages/extensions/zed`       | Zed extension (Rust → `wasm32-wasip2`): `/vectors <image>` slash command drives the `vectors` CLI.                                                  |
 | `packages/extensions/jetbrains` | JetBrains plugin (Kotlin): right-click an image → **Convert Image to SVG** via the `vectors` CLI.                                                   |
@@ -319,7 +319,7 @@ Contributions, bug reports, and feature suggestions are welcome.
 - [README for the module](crates/vectors-core/README.md) — library API and feature flags
 - [README for the CLI](crates/vectors-cli/README.md) — flags, server, MCP, and the measurement harness
 - [README for the landing page](packages/landing/README.md) — Next.js development
-- [README for the browser extension](packages/extensions/browser/README.md) — MV3, offscreen wasm tracing
+- [README for the browser extension](packages/extensions/browsers/README.md) — MV3, offscreen wasm tracing
 - [README for the VS Code extension](packages/extensions/vscode/README.md) — command-palette image → SVG
 - [README for the Zed extension](packages/extensions/zed/README.md) — `/vectors` slash command
 - [README for the JetBrains plugin](packages/extensions/jetbrains/README.md) — image → SVG action

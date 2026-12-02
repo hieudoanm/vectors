@@ -1,4 +1,4 @@
-# AGENTS.md — packages/extensions/browser
+# AGENTS.md — packages/extensions/browsers
 
 Scope: the `@vectors/browser` extension. Right-click a PNG/JPEG, trace it to SVG
 with the `vectors` wasm build, download the result. Ships as **two variants**:
@@ -54,7 +54,7 @@ pnpm run format  # prettier
 - `public/` files are copied per-variant — only put files in a variant's
   manifest-referenced set; `manifest/v2` and `manifest/v3` stay in sync on
   name/version/description/icons.
-- Packaging mirrors `omni/packages/extensions/browser`: `zip -r`,
+- Packaging mirrors `omni/packages/extensions/browsers`: `zip -r`,
   `web-ext build` for `.xpi`, `chrome --pack-extension` for `.crx` (skipped with
   a warning when Chrome is absent). Artifacts land flat in `download/` as
   `vectors-v{2,3}.<ext>`.

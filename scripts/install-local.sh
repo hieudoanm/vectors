@@ -3,7 +3,7 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CRATES_DIR="$REPO_ROOT/crates"
-BROWSER_DIR="$REPO_ROOT/packages/extensions/browser"
+BROWSER_DIR="$REPO_ROOT/packages/extensions/browsers"
 VSCODE_DIR="$REPO_ROOT/packages/extensions/vscode"
 ZED_DIR="$REPO_ROOT/packages/extensions/zed"
 JETBRAINS_DIR="$REPO_ROOT/packages/extensions/jetbrains"

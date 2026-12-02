@@ -7,6 +7,6 @@ crates/target/
 .DS_Store
 
 # browser extension wasm bundle (generated)
-packages/extensions/browser/pkg/
+packages/extensions/browsers/pkg/
 .tracers-cache/
 .tracers/cache/
