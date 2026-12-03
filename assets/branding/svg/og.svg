@@ -20,7 +20,7 @@
       <path
         d="M20 0H0V20"
         fill="none"
-        stroke="#191919"
+        stroke="#E6E8ED"
         stroke-opacity="0.055"
         stroke-width="0.8"
       />
@@ -36,15 +36,15 @@
       <path
         d="M100 0H0V100"
         fill="none"
-        stroke="#191919"
+        stroke="#E6E8ED"
         stroke-opacity="0.09"
         stroke-width="1"
       />
     </pattern>
 
     <linearGradient id="curve-fade" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#191919" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#191919" stop-opacity="0.04"/>
+      <stop offset="0%" stop-color="#E6E8ED" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#E6E8ED" stop-opacity="0.04"/>
     </linearGradient>
   </defs>
 
@@ -61,14 +61,14 @@
     />
     <path
       d="M845 55 C935 55 935 165 1025 165 S1115 75 1205 115"
-      stroke="#191919"
+      stroke="#E6E8ED"
       stroke-opacity="0.13"
       stroke-width="1.5"
     />
 
     <!-- Control handles -->
     <g
-      stroke="#191919"
+      stroke="#E6E8ED"
       stroke-opacity="0.16"
       stroke-width="1"
       stroke-dasharray="4 5"
@@ -81,13 +81,13 @@
     <!-- Lower-right flowing curves -->
     <path
       d="M820 535 C910 535 910 435 1000 435 S1090 545 1180 505"
-      stroke="#191919"
+      stroke="#E6E8ED"
       stroke-opacity="0.11"
       stroke-width="2"
     />
     <path
       d="M850 560 C940 560 940 460 1030 460 S1120 570 1210 530"
-      stroke="#191919"
+      stroke="#E6E8ED"
       stroke-opacity="0.09"
       stroke-width="1.5"
     />
@@ -95,13 +95,13 @@
     <!-- Lower-left curves -->
     <path
       d="M40 525 C105 525 105 465 170 465"
-      stroke="#191919"
+      stroke="#E6E8ED"
       stroke-opacity="0.09"
       stroke-width="2"
     />
     <path
       d="M40 550 C120 550 120 490 200 490"
-      stroke="#191919"
+      stroke="#E6E8ED"
       stroke-opacity="0.07"
       stroke-width="1.5"
     />
@@ -110,7 +110,7 @@
   <!-- Vector anchor points -->
   <g
     fill="#f8f8f7"
-    stroke="#191919"
+    stroke="#E6E8ED"
     stroke-width="1.5"
     opacity="0.32"
   >
@@ -145,7 +145,7 @@
         Z
       "
       fill="none"
-      stroke="#191919"
+      stroke="#E6E8ED"
       stroke-width="11"
       stroke-linecap="round"
       stroke-linejoin="round"
@@ -153,7 +153,7 @@
   </g>
 
   <!-- Brand typography -->
-  <g fill="#191919">
+  <g fill="#E6E8ED">
     <text
       x="620"
       y="270"
