@@ -29,10 +29,10 @@ export const ResultView: FC<ResultViewProps> = ({
 }) => (
   <section className="mt-6 space-y-5">
     <div className="grid gap-4 sm:grid-cols-2">
-      <figure className="rounded-2xl border border-slate-200 bg-white p-4">
+      <figure className="border-base-300 rounded-2xl border bg-white p-4">
         <figcaption className="mb-2 flex items-center justify-between text-sm font-medium">
           Original PNG
-          <span className="text-xs font-normal text-slate-500">
+          <span className="text-base-content/60 text-xs font-normal">
             {fmt(originalSize)}
           </span>
         </figcaption>
@@ -47,10 +47,10 @@ export const ResultView: FC<ResultViewProps> = ({
           />
         </div>
       </figure>
-      <figure className="rounded-2xl border border-slate-200 bg-white p-4">
+      <figure className="border-base-300 rounded-2xl border bg-white p-4">
         <figcaption className="mb-2 flex items-center justify-between text-sm font-medium">
           Result SVG
-          <span className="text-xs font-normal text-slate-500">
+          <span className="text-base-content/60 text-xs font-normal">
             {fmt(svgSize)}
           </span>
         </figcaption>
@@ -66,12 +66,12 @@ export const ResultView: FC<ResultViewProps> = ({
         </div>
       </figure>
     </div>
-    <div className="rounded-2xl border border-slate-200 bg-white p-4">
+    <div className="border-base-300 rounded-2xl border bg-white p-4">
       <div className="mb-2 flex items-center justify-between">
         <h2 className="text-sm font-medium">SVG code</h2>
         <button
           onClick={onCopy}
-          className="rounded-lg bg-slate-100 px-3 py-1.5 text-sm font-medium hover:bg-slate-200">
+          className="bg-base-200 hover:bg-base-300 rounded-lg px-3 py-1.5 text-sm font-medium">
           Copy
         </button>
       </div>
@@ -79,12 +79,12 @@ export const ResultView: FC<ResultViewProps> = ({
         readOnly
         rows={6}
         value={svg}
-        className="w-full resize-y rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-xs text-slate-700"
+        className="border-base-300 bg-base-200 text-base-content/80 w-full resize-y rounded-lg border p-3 font-mono text-xs"
       />
     </div>
     <button
       onClick={onReset}
-      className="w-full rounded-xl border border-slate-300 px-5 py-3 font-semibold hover:bg-slate-100">
+      className="border-base-300 hover:bg-base-200 w-full rounded-xl border px-5 py-3 font-semibold">
       Convert another file
     </button>
   </section>

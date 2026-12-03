@@ -85,7 +85,7 @@ const TK: Record<TokKind, string> = {
   str: 'text-green-300',
   key: 'text-violet-300',
   url: 'text-cyan-300',
-  dim: 'text-slate-500',
+  dim: 'text-base-content/60',
   ok: 'text-slate-200',
   err: 'text-red-400',
 };
@@ -214,19 +214,19 @@ const Home: FC = () => (
       </Hero>
 
       {/* try it */}
-      <section id="try" className="bg-slate-50 py-20">
+      <section id="try" className="bg-base-200 py-20">
         <div className="mx-auto w-full max-w-6xl px-5">
           <div className="mx-auto mb-12 max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-slate-900">
+            <h2 className="text-base-content text-3xl font-bold tracking-tight">
               Try it right here.
             </h2>
-            <p className="mt-3 text-lg text-slate-600">
+            <p className="text-base-content/70 mt-3 text-lg">
               The same Rust tracer, compiled to WebAssembly and running entirely
               in your browser. Drop a PNG and get editable SVG paths back.
             </p>
           </div>
           <Converter />
-          <p className="mt-6 text-center text-xs text-slate-400">
+          <p className="text-base-content/50 mt-6 text-center text-xs">
             The conversion runs entirely in your browser; no files are uploaded.
           </p>
         </div>
@@ -240,13 +240,13 @@ const Home: FC = () => (
       />
 
       {/* how it works */}
-      <section id="how" className="bg-slate-50 py-20">
+      <section id="how" className="bg-base-200 py-20">
         <div className="mx-auto w-full max-w-6xl px-5">
           <div className="mx-auto mb-12 max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-slate-900">
+            <h2 className="text-base-content text-3xl font-bold tracking-tight">
               One linear pipeline.
             </h2>
-            <p className="mt-3 text-lg text-slate-600">
+            <p className="text-base-content/70 mt-3 text-lg">
               Each stage consumes the previous stage&apos;s type and knows
               nothing about how the next one renders. Deterministic by
               construction — no RNG, no hash-order dependence.
@@ -259,7 +259,7 @@ const Home: FC = () => (
                   className={`rounded-lg px-3 py-1.5 text-sm font-medium ${
                     stage === 'SVG'
                       ? 'bg-primary text-primary-content'
-                      : 'border border-slate-200 bg-white text-slate-700'
+                      : 'border-base-300 text-base-content/80 border bg-white'
                   }`}>
                   {stage}
                 </code>
@@ -272,27 +272,27 @@ const Home: FC = () => (
             ))}
           </div>
           <div className="mx-auto mt-12 grid max-w-4xl gap-6 sm:grid-cols-2">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6">
+            <div className="border-base-300 rounded-2xl border bg-white p-6">
               <div className="bg-primary/10 text-primary mb-3 flex h-11 w-11 items-center justify-center rounded-lg">
                 <PiPuzzlePiece className="h-6 w-6" />
               </div>
-              <h3 className="mb-2 text-lg font-semibold text-slate-900">
+              <h3 className="text-base-content mb-2 text-lg font-semibold">
                 Debug artefacts
               </h3>
-              <p className="text-sm text-slate-600">
+              <p className="text-base-content/70 text-sm">
                 <code>--debug-dir</code> writes the quantized image, region map,
                 fitted curves and intermediate SVG so you can see exactly which
                 stage went wrong.
               </p>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-6">
+            <div className="border-base-300 rounded-2xl border bg-white p-6">
               <div className="bg-primary/10 text-primary mb-3 flex h-11 w-11 items-center justify-center rounded-lg">
                 <PiCpu className="h-6 w-6" />
               </div>
-              <h3 className="mb-2 text-lg font-semibold text-slate-900">
+              <h3 className="text-base-content mb-2 text-lg font-semibold">
                 Measured accuracy
               </h3>
-              <p className="text-sm text-slate-600">
+              <p className="text-base-content/70 text-sm">
                 The optional eval harness rasterizes the emitted SVG and scores
                 it against the source — MAE, PSNR, SSIM, edge agreement — so
                 quality claims are numbers, not vibes.
@@ -306,10 +306,10 @@ const Home: FC = () => (
       <section id="install" className="py-20">
         <div className="mx-auto w-full max-w-6xl px-5">
           <div className="mx-auto mb-12 max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-slate-900">
+            <h2 className="text-base-content text-3xl font-bold tracking-tight">
               Up and running in under a minute.
             </h2>
-            <p className="mt-3 text-lg text-slate-600">
+            <p className="text-base-content/70 mt-3 text-lg">
               Prebuilt binaries on the{' '}
               <a
                 href={RELEASES}
@@ -387,11 +387,13 @@ const Home: FC = () => (
             {EXTENSIONS.map((ext) => (
               <div
                 key={ext.title}
-                className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5">
-                <h3 className="text-base font-semibold text-slate-900">
+                className="border-base-300 flex flex-col rounded-2xl border bg-white p-5">
+                <h3 className="text-base-content text-base font-semibold">
                   {ext.title}
                 </h3>
-                <p className="mt-1 flex-1 text-sm text-slate-600">{ext.body}</p>
+                <p className="text-base-content/70 mt-1 flex-1 text-sm">
+                  {ext.body}
+                </p>
                 <a
                   href={ext.href}
                   target="_blank"
@@ -402,7 +404,7 @@ const Home: FC = () => (
               </div>
             ))}
           </div>
-          <p className="mt-8 text-center text-sm text-slate-600">
+          <p className="text-base-content/70 mt-8 text-center text-sm">
             The install script also takes <code>--firefox</code>,{' '}
             <code>--chrome</code>, <code>--vscode</code>, <code>--zed</code> and{' '}
             <code>--jetbrains</code> to fetch the extensions above. The CLI is

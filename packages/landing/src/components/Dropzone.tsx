@@ -24,7 +24,7 @@ export const Dropzone: FC<DropzoneProps> = ({
     onDragOver={onDragOver}
     onDragLeave={onDragLeave}
     className={`focus:ring-primary/30 flex cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed px-6 py-14 text-center transition focus:ring-4 focus:outline-none ${
-      dragActive ? 'border-primary bg-primary/10' : 'border-slate-300 bg-white'
+      dragActive ? 'border-primary bg-primary/10' : 'border-base-300 bg-white'
     }`}>
     <svg
       className="text-primary h-12 w-12"
@@ -42,7 +42,9 @@ export const Dropzone: FC<DropzoneProps> = ({
       <p className="text-lg font-semibold">
         <span className="text-primary">Click to upload</span> or drag and drop
       </p>
-      <p className="mt-1 text-sm text-slate-500">PNG files only, up to 10 MB</p>
+      <p className="text-base-content/60 mt-1 text-sm">
+        PNG files only, up to 10 MB
+      </p>
     </div>
     <input
       id="fileInput"

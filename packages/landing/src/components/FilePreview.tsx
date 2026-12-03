@@ -33,9 +33,9 @@ export const FilePreview: FC<FilePreviewProps> = ({
   onRemove,
   onConvert,
 }) => (
-  <section className="rounded-2xl border border-slate-200 bg-white p-5">
+  <section className="border-base-300 rounded-2xl border bg-white p-5">
     <div className="flex items-center gap-4">
-      <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-[repeating-conic-gradient(#e5e7eb_0%_25%,transparent_0%_50%)] [background-size:16px_16px]">
+      <div className="border-base-300 relative h-20 w-20 shrink-0 overflow-hidden rounded-lg border bg-[repeating-conic-gradient(#e5e7eb_0%_25%,transparent_0%_50%)] [background-size:16px_16px]">
         <Image
           src={dataUrl}
           alt="Selected PNG preview"
@@ -47,24 +47,24 @@ export const FilePreview: FC<FilePreviewProps> = ({
       </div>
       <div className="min-w-0 flex-1">
         <p className="truncate font-semibold">{name}</p>
-        <p className="text-sm text-slate-500">
+        <p className="text-base-content/60 text-sm">
           {dims.w} × {dims.h}px · {fmt(size)}
         </p>
       </div>
       <button
         onClick={onRemove}
-        className="rounded-lg px-3 py-2 text-sm text-slate-500 hover:bg-slate-100"
+        className="text-base-content/60 hover:bg-base-200 rounded-lg px-3 py-2 text-sm"
         aria-label="Remove file">
         Remove
       </button>
     </div>
     {showProgress && (
       <div className="mt-5">
-        <div className="mb-1 flex justify-between text-xs text-slate-500">
+        <div className="text-base-content/60 mb-1 flex justify-between text-xs">
           <span>Converting…</span>
           <span>{progress}%</span>
         </div>
-        <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
+        <div className="bg-base-300 h-2 w-full overflow-hidden rounded-full">
           <div
             className="bg-primary h-full rounded-full transition-all duration-150"
             style={{ width: `${progress}%` }}
