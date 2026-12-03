@@ -29,8 +29,8 @@ pnpm run test     # vitest
 
 - Keep `output: "export"` — no server features or API routes.
 - `basePath` is `/vectors` in production; raw asset URLs must include it.
-- Theme `vectors`/`vectors-dark` on `<html>` via `data-theme`; keep the init
-  script and toggle storage key in sync.
+- Themes `vectors-light`/`vectors-dark` (dark default) on `<html>` via
+  `data-theme`; keep the init script and toggle storage key in sync.
 - Conversion runs fully client-side via `@vectors/core` wasm — keep the
   graceful-degradation path when wasm is unavailable.
 - Downloads page asset names must match `packages/extensions/browsers`
