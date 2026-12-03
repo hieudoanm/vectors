@@ -12,7 +12,7 @@ else
   CHROME := "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 endif
 
-.PHONY: sync build-wasm build package zip xpi crx typecheck clean
+.PHONY: sync build-wasm build package zip xpi crx safari typecheck clean
 
 # Copy the wasm-bindgen output into the extension package.
 sync:
@@ -77,6 +77,27 @@ crx:
 	else \
 		echo "Warning: Chrome not found at $(CHROME). Skipping CRX packaging."; \
 	fi
+
+# Package the MV3 build as a Safari web extension: syncs dist/v3 into the
+# Xcode project's resources, builds <App>.app with the .appex in PlugIns and
+# zips it to download/. Requires macOS + Xcode (xcodegen only needed to
+# regenerate safari/*.xcodeproj). Set SAFARI_IDENTITY to a signing identity
+# for a signed build; default is ad-hoc.
+SAFARI_DIR = safari
+SAFARI_APP = Vectors
+SAFARI_IDENTITY ?= -
+
+safari:
+	@test -d $(V3) || $(MAKE) build
+	rsync -a --delete --exclude .gitkeep $(V3)/ $(SAFARI_DIR)/Resources/
+	xcodebuild -project $(SAFARI_DIR)/Vectors.xcodeproj \
+		-scheme Vectors -configuration Release \
+		-derivedDataPath $(SAFARI_DIR)/build/dd \
+		CODE_SIGN_IDENTITY="$(SAFARI_IDENTITY)" build
+	mkdir -p $(ARTIFACTS)
+	rm -f $(ARTIFACTS)/$(NAME)-safari.zip
+	cd "$(SAFARI_DIR)/build/dd/Build/Products/Release" && \
+		zip -r -y $(CURDIR)/$(ARTIFACTS)/$(NAME)-safari.zip "$(SAFARI_APP).app"
 
 # Type-check only.
 typecheck:
