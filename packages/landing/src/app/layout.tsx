@@ -33,7 +33,13 @@ export const metadata: Metadata = {
   description:
     'Turn PNG and JPEG images into clean SVG paths — and rasterize SVG back to PNG at any size — entirely offline. A deterministic Rust tracer with a CLI, HTTP API, MCP server, and this in-browser converter.',
   manifest: `${BASE}/manifest.json`,
-  icons: { icon: `${BASE}/icon.svg` },
+  icons: {
+    icon: [
+      { url: `${BASE}/favicon.ico`, sizes: 'any' },
+      { url: `${BASE}/favicon.svg`, type: 'image/svg+xml' },
+      { url: `${BASE}/icon.svg`, type: 'image/svg+xml' },
+    ],
+  },
   keywords: [
     'raster to SVG',
     'image vectorization',
