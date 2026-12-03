@@ -1,6 +1,7 @@
 {
   "name": "vectors-vscode",
   "displayName": "Vectors",
+  "icon": "icons/icon.png",
   "description": "Convert PNG/JPEG images to SVG with the vectors tracer",
   "version": "0.0.1",
   "private": true,
