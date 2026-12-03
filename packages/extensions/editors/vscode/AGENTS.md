@@ -1,4 +1,4 @@
-# AGENTS.md — packages/extensions/vscode
+# AGENTS.md — packages/extensions/editors/vscode
 
 VS Code extension: **Vectors: Convert Image to SVG**. Traces PNG/JPEG to SVG
 with the same `@vectors/core` wasm build used by the CLI, landing converter, and

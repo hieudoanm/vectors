@@ -4,9 +4,9 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CRATES_DIR="$REPO_ROOT/crates"
 BROWSER_DIR="$REPO_ROOT/packages/extensions/browsers"
-VSCODE_DIR="$REPO_ROOT/packages/extensions/vscode"
-ZED_DIR="$REPO_ROOT/packages/extensions/zed"
-JETBRAINS_DIR="$REPO_ROOT/packages/extensions/jetbrains"
+VSCODE_DIR="$REPO_ROOT/packages/extensions/editors/vscode"
+ZED_DIR="$REPO_ROOT/packages/extensions/editors/zed"
+JETBRAINS_DIR="$REPO_ROOT/packages/extensions/editors/jetbrains"
 
 ts() { date '+%Y-%m-%dT%H:%M:%S%z'; }
 

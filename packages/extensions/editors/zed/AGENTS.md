@@ -1,4 +1,4 @@
-# AGENTS.md — `packages/extensions/zed`
+# AGENTS.md — `packages/extensions/editors/zed`
 
 Zed extension for vectors: a Rust crate compiled to `wasm32-wasip2` that
 exposes a `/vectors <image>` assistant slash command. Unlike the browser and

@@ -1,4 +1,4 @@
-# AGENTS.md — `packages/extensions/jetbrains`
+# AGENTS.md — `packages/extensions/editors/jetbrains`
 
 JetBrains IDE plugin for vectors: Kotlin, built with the IntelliJ Platform
 Gradle plugin (2.x), modeled on `mars/extensions/jetbrains`.

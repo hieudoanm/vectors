@@ -4,4 +4,4 @@ members = [
     "crates/vectors-core",
     "crates/vectors-cli",
 ]
-exclude = ["packages/extensions/zed"]
+exclude = ["packages/extensions/editors/zed"]
