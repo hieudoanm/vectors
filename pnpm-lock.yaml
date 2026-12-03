@@ -261,7 +261,7 @@ importers:
     dependencies:
       '@vectors/core':
         specifier: workspace:*
-        version: link:../../../crates/vectors-core
+        version: link:../../../../crates/vectors-core
     devDependencies:
       '@eslint/js':
         specifier: 10.0.1

@@ -72,7 +72,7 @@
     }
   },
   "scripts": {
-    "build:wasm": "make -C ../../../crates/vectors-core build-wasm",
+    "build:wasm": "make -C ../../../../crates/vectors-core build-wasm",
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",

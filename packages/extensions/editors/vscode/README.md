@@ -1,8 +1,8 @@
 # Vectors — VS Code extension
 
 Image → SVG conversion inside VS Code, powered by the same
-[`vectors`](../../../crates/vectors-core) wasm tracer as the CLI, landing page
-converter, and browser extension.
+[`vectors`](../../../../crates/vectors-core) wasm tracer as the CLI, landing
+page converter, and browser extension.
 
 ## Usage
 

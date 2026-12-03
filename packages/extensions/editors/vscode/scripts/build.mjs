@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const wasm = path.resolve(
   root,
-  '../../../crates/vectors-core/pkg/vectors_bg.wasm'
+  '../../../../crates/vectors-core/pkg/vectors_bg.wasm'
 );
 
 // vectors.js (wasm-bindgen glue) references import.meta.url, which does not
