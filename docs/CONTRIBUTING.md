@@ -105,5 +105,5 @@ every boundary. trace_region now takes the region's pixel list.
   the tracer.
 - New segmentation strategy: emit a `LabelMap`. Stages below are unchanged.
 
-See `docs/ARCHITECTURE.md` for the data flow and `docs/ROADMAP.md` for what is
+See `docs/04-architecture.md` for the data flow and `docs/ROADMAP.md` for what is
 planned.

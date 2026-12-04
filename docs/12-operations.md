@@ -1,23 +1,33 @@
-# Operations
+# 12 — Operations
 
-## Purpose
+## Build & release
 
-This document defines operational procedures for NEO Bank, including backup, monitoring, security, rollback, and disaster recovery.
+```bash
+cargo build --release --workspace
+cargo test --workspace && cargo clippy --workspace --all-targets -- -D warnings
+cargo fmt --all -- --check
+```
 
-## Scope
+## Debugging a bad trace
 
-This document covers:
+1. Re-run with `--debug-dir out/` — inspect the quantized image, region
+   map, curve fit and curve SVG to see which stage diverged.
+2. Check `--detail`/`--min-area`: `balanced|bold` raises the area floor
+   (12 / 96) and can legitimately drop small colour regions.
+3. Measure, don't eyeball: use the `eval` harness (`--features eval`)
+   against `tests/golden/` + `baseline.json`.
 
-- Backup and recovery procedures
-- Monitoring and alerting configuration
-- Security best practices for production deployment
-- Rollback strategies for all components
-- Disaster recovery planning
+## Known sharp edges
 
-## Operations Sections
+- `crates/vectors-cli/Dockerfile` is stale (expects a self-contained
+  crate; the workspace layout changed) — build context needs rework.
+- `docs/CONTRIBUTING.md` may reference old paths; `crates/vectors-cli/
+AGENTS.md` is the current map.
+- Licence: `LICENSE`/`Cargo.toml` say MIT and are authoritative.
 
-- [Backup and Recovery](./12-operations/backup-recovery.md)
-- [Monitoring and Alerting](./12-operations/monitoring-alerting.md)
-- [Security](./12-operations/security.md)
-- [Rollback Strategy](./12-operations/rollback-strategy.md)
-- [Disaster Recovery](./12-operations/disaster-recovery.md)
+## Security
+
+- Tracing and rendering are fully offline — no telemetry, no network
+  egress in `vectors-core`.
+- `serve` is a self-hosted HTTP surface: keep it behind your own
+  perimeter; `/vectors` accepts uploads.

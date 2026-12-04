@@ -239,7 +239,7 @@ Raster ──► LabelMap ──► Regions ──► Loops ──► Contours �
 | `vector`                               | What shapes exist, and what colour are they?    |
 | `vector::svg`                          | How is this written as SVG?                     |
 
-The pipeline is one-way by design; see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+The pipeline is one-way by design; see [docs/04-architecture.md](docs/04-architecture.md)
 for the stage-by-stage walkthrough.
 
 ## Measuring Quality
@@ -308,7 +308,7 @@ its own README and `AGENTS.md` with build and contribution notes.
 - **Maturity:** working tracer with a complete pipeline, CLI, HTTP API, MCP server, SVG → PNG rendering, and a WebAssembly build for the web app. It is a software demonstration, not a safety-critical production service.
 - **Tested:** unit tests in each stage plus integration suites for the public API, HTTP routes, debug artifacts, rendering, and the measurement workflow. CI runs `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test --locked`, and a release build; the landing package runs ESLint and a Next.js static build deployed to GitHub Pages.
 - **Tech stack:** Rust 1.88 (2021 edition), `image`, `resvg` (feature-gated), `clap`, `axum`, `tokio`, `tower-http`, `serde`; Next.js 16, React 19, and Tailwind CSS 4 for the landing page.
-- **Documentation:** [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/ROADMAP.md`](docs/ROADMAP.md) are current. The numbered `docs/00`–`12` set is inherited from an earlier project and is **stale** — do not treat it as a specification for vectors.
+- **Documentation:** [`docs/04-architecture.md`](docs/04-architecture.md) and [`docs/ROADMAP.md`](docs/ROADMAP.md) are current.
 - **License:** [MIT](LICENSE).
 
 ## Community and Contributions
@@ -323,7 +323,7 @@ Contributions, bug reports, and feature suggestions are welcome.
 - [README for the VS Code extension](packages/extensions/editors/vscode/README.md) — command-palette image → SVG
 - [README for the Zed extension](packages/extensions/editors/zed/README.md) — `/vectors` slash command
 - [README for the JetBrains plugin](packages/extensions/editors/jetbrains/README.md) — image → SVG action
-- [Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md)
+- [Architecture](docs/04-architecture.md) · [Roadmap](docs/ROADMAP.md)
 
 Before opening a pull request, run the crate's or package's `make lint`,
 `make test`, and `make format` (or the equivalent `cargo` commands). In

@@ -6,7 +6,7 @@ not the starting point.
 
 ## Where we are
 
-Every stage of the pipeline in [ARCHITECTURE](ARCHITECTURE) is implemented and
+Every stage of the pipeline in [architecture](04-architecture.md) is implemented and
 tested:
 
 | Stage               | Status | Notes                                          |
@@ -24,7 +24,7 @@ tested:
 | Holes               | done   | Outer contour plus holes per path              |
 | Debug visualisation | done   | `--debug-dir`, four artefacts                  |
 | CLI                 | done   | clap.rs, subcommands, completions              |
-| HTTP server         | done   | axum; `/health`, `/info`, `/vectors`          |
+| HTTP server         | done   | axum; `/health`, `/info`, `/vectors`           |
 | Container           | done   | multi-stage `Dockerfile`, self-hosting `serve` |
 
 ## Next

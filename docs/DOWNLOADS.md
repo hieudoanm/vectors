@@ -208,7 +208,7 @@ SVGs produced from them, at three detail levels.
 ## Next steps
 
 - Want to contribute? Read [CONTRIBUTING](CONTRIBUTING).
-- Curious how it works? Read [ARCHITECTURE](ARCHITECTURE).
+- Curious how it works? Read [architecture](04-architecture.md).
 - What's coming? Check the [ROADMAP](ROADMAP).
 
 ---
