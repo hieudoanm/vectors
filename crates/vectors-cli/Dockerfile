@@ -25,7 +25,7 @@ RUN touch src/lib.rs src/bin/vectors.rs \
     && cargo build --release --locked --bin vectors
 
 # --- Final Stage ---
-FROM alpine:3.24
+FROM alpine:3.25
 
 # wget (busybox) backs the health check; the tracer itself needs nothing else.
 RUN apk add --no-cache ca-certificates \
