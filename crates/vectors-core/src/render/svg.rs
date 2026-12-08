@@ -1,6 +1,6 @@
 //! The `resvg` adapter: parse a document once, then draw it at any size.
 
-use super::{over, RenderOptions};
+use super::{RenderOptions, over};
 use crate::core::error::{Error, Result};
 use crate::core::raster::Raster;
 
@@ -19,8 +19,12 @@ pub struct SvgDocument {
 impl SvgDocument {
     /// Parse `svg`; `source` names the document in error messages.
     pub fn parse(svg: &str, source: &str) -> Result<Self> {
-        let tree = resvg::usvg::Tree::from_str(svg, &resvg::usvg::Options::default())
-            .map_err(|e| Error::Render(source.to_string(), e.to_string()))?;
+        let tree = resvg::usvg::Tree::from_str(
+            svg,
+            &resvg::usvg::Options::default(),
+            &resvg::usvg::Resolvers::default(),
+        )
+        .map_err(|e| Error::Render(source.to_string(), e.to_string()))?;
         let size = tree.size();
         Ok(Self {
             tree,
