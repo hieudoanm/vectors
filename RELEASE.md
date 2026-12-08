@@ -9,11 +9,14 @@ Downloads: <https://github.com/hieudoanm/vectors/releases/tag/latest>
 
 ### CLI
 
-| Platform            | Asset                                                                                                                                          |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Linux x86_64        | [cli-vectors-x86_64-unknown-linux-gnu](https://github.com/hieudoanm/vectors/releases/download/latest/cli-vectors-x86_64-unknown-linux-gnu)     |
-| macOS Apple Silicon | [cli-vectors-aarch64-apple-darwin](https://github.com/hieudoanm/vectors/releases/download/latest/cli-vectors-aarch64-apple-darwin)             |
-| Windows x86_64      | [cli-vectors-x86_64-pc-windows-msvc.exe](https://github.com/hieudoanm/vectors/releases/download/latest/cli-vectors-x86_64-pc-windows-msvc.exe) |
+| Platform            | Asset                                                                                                                                            |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Linux x86_64        | [cli-vectors-x86_64-unknown-linux-gnu](https://github.com/hieudoanm/vectors/releases/download/latest/cli-vectors-x86_64-unknown-linux-gnu)       |
+| Linux ARM64         | [cli-vectors-aarch64-unknown-linux-gnu](https://github.com/hieudoanm/vectors/releases/download/latest/cli-vectors-aarch64-unknown-linux-gnu)     |
+| macOS Apple Silicon | [cli-vectors-aarch64-apple-darwin](https://github.com/hieudoanm/vectors/releases/download/latest/cli-vectors-aarch64-apple-darwin)               |
+| macOS Intel         | [cli-vectors-x86_64-apple-darwin](https://github.com/hieudoanm/vectors/releases/download/latest/cli-vectors-x86_64-apple-darwin)                 |
+| Windows x86_64      | [cli-vectors-x86_64-pc-windows-msvc.exe](https://github.com/hieudoanm/vectors/releases/download/latest/cli-vectors-x86_64-pc-windows-msvc.exe)   |
+| Windows ARM64       | [cli-vectors-aarch64-pc-windows-msvc.exe](https://github.com/hieudoanm/vectors/releases/download/latest/cli-vectors-aarch64-pc-windows-msvc.exe) |
 
 Or install everything at once:
 
