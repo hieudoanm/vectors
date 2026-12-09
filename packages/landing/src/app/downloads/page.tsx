@@ -4,16 +4,16 @@ import type { FC } from 'react';
 import {
   PiAppleLogo,
   PiBrain,
+  PiBrowser,
   PiGoogleChromeLogo,
   PiCode,
-  PiFileZip,
   PiLinuxLogo,
   PiPuzzlePiece,
   PiTerminal,
   PiWindowsLogo,
 } from 'react-icons/pi';
 
-import { FaFirefox } from 'react-icons/fa';
+import { FaFirefox, FaSafari } from 'react-icons/fa';
 
 import { SiJetbrains } from 'react-icons/si';
 import DownloadsTemplate from '@/components/templates/DownloadsTemplate';
@@ -121,12 +121,13 @@ const EDITOR_EXT: DownloadCell[] = [
 
 const BROWSER_EXT: DownloadCell[] = [
   {
-    name: 'Chrome',
+    name: 'Chromium',
     icon: PiGoogleChromeLogo,
-    desc: 'Chrome / Chromium (.crx).',
+    desc: 'Chrome, Edge, Brave, Arc — Manifest V3 build (.crx) or unpacked (.zip).',
     assets: [
       { label: 'v2', href: `${RELEASES}/extension-browser-vectors-v2.crx` },
       { label: 'v3', href: `${RELEASES}/extension-browser-vectors-v3.crx` },
+      { label: 'v3 zip', href: `${RELEASES}/extension-browser-vectors-v3.zip` },
     ],
   },
   {
@@ -139,12 +140,14 @@ const BROWSER_EXT: DownloadCell[] = [
     ],
   },
   {
-    name: 'Source',
-    icon: PiFileZip,
-    desc: 'Unpacked extension source (.zip).',
+    name: 'Safari',
+    icon: FaSafari,
+    desc: 'Safari on macOS — WebExtension build.',
     assets: [
-      { label: 'v2', href: `${RELEASES}/extension-browser-vectors-v2.zip` },
-      { label: 'v3', href: `${RELEASES}/extension-browser-vectors-v3.zip` },
+      {
+        label: '.zip',
+        href: `${RELEASES}/extension-browser-vectors-safari.zip`,
+      },
     ],
   },
 ];
@@ -158,12 +161,13 @@ const Downloads: FC = () => (
     releaseUrl={RELEASE_PAGE}
     sections={[
       { icon: PiTerminal, title: 'CLI', cells: CLI, dropdown: true },
-      { icon: PiPuzzlePiece, title: 'Editor Extensions', cells: EDITOR_EXT },
       {
-        icon: PiGoogleChromeLogo,
-        title: 'Browser Extensions',
+        icon: PiBrowser,
+        title: 'Browsers Extensions',
         cells: BROWSER_EXT,
+        dropdown: true,
       },
+      { icon: PiPuzzlePiece, title: 'Editors Extensions', cells: EDITOR_EXT },
       ...(MODELS.length > 0
         ? [{ icon: PiBrain, title: 'Models', cells: MODELS }]
         : []),
