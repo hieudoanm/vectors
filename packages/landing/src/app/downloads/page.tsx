@@ -126,6 +126,7 @@ const BROWSER_EXT: DownloadCell[] = [
     desc: 'Chrome, Edge, Brave, Arc — Manifest V3 build (.crx) or unpacked (.zip).',
     assets: [
       { label: 'v2', href: `${RELEASES}/extension-browser-vectors-v2.crx` },
+      { label: 'v2 zip', href: `${RELEASES}/extension-browser-vectors-v2.zip` },
       { label: 'v3', href: `${RELEASES}/extension-browser-vectors-v3.crx` },
       { label: 'v3 zip', href: `${RELEASES}/extension-browser-vectors-v3.zip` },
     ],
