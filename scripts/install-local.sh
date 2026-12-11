@@ -158,6 +158,7 @@ EOF
 install_vscode() {
   command -v pnpm >/dev/null 2>&1 || die "pnpm not found; install pnpm 12+"
   log "Building VS Code extension (wasm + vsix)"
+  rm -rf "$VSCODE_DIR/dist" "$VSCODE_DIR/build"
   (cd "$VSCODE_DIR" && pnpm build:wasm && pnpm package)
   local vsix="$VSCODE_DIR/build/vectors-vscode.vsix"
   [ -f "$vsix" ] || die "Expected $vsix after pnpm package"
@@ -193,6 +194,7 @@ install_zed() {
   command -v cargo >/dev/null 2>&1 || die "cargo not found; install Rust from https://rustup.rs"
   command -v make >/dev/null 2>&1 || die "make not found"
   log "Building Zed extension (wasm32-wasip2 + tarball)"
+  rm -rf "$ZED_DIR/target" "$ZED_DIR/download"
   (cd "$ZED_DIR" && make package)
   local tarball="$ZED_DIR/download/extension-zed-vectors.tar.gz"
   [ -f "$tarball" ] || die "Expected $tarball after make package"
@@ -215,6 +217,7 @@ EOF
 install_jetbrains() {
   command -v java >/dev/null 2>&1 || die "java not found; install JDK 21+"
   log "Building JetBrains plugin (Gradle buildPlugin)"
+  rm -rf "$JETBRAINS_DIR/build"
   (cd "$JETBRAINS_DIR" && ./gradlew buildPlugin --console=plain)
   local zip
   zip="$(ls -t "$JETBRAINS_DIR"/build/distributions/*.zip | head -1)"
