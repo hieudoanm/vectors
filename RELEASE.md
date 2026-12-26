@@ -2,8 +2,8 @@
 
 A Rust CLI and library for raster-to-vector conversion: PNG/JPEG in, clean
 editable SVG out — plus an HTTP API, an MCP server for agent integrations,
-a browser extension, and editor extensions for VS Code and Zed. All offline,
-all deterministic.
+a browser extension, and editor extensions for VS Code, Zed and
+JetBrains. All offline, all deterministic.
 
 Downloads: <https://github.com/hieudoanm/open.vectors/releases/tag/latest>
 
@@ -29,12 +29,14 @@ curl -fsSL https://raw.githubusercontent.com/hieudoanm/open.vectors/master/scrip
 
 ### Browser extension
 
-| Browser       | Asset                                                                                                                                   | Install                                                                          |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| Firefox       | [extension-browser-vectors-v2.xpi](https://github.com/hieudoanm/open.vectors/releases/download/latest/extension-browser-vectors-v2.xpi) | `about:debugging` → Load Temporary Add-on, or `install.sh --firefox`             |
-| Chrome / Edge | [extension-browser-vectors-v3.zip](https://github.com/hieudoanm/open.vectors/releases/download/latest/extension-browser-vectors-v3.zip) | `chrome://extensions` → Developer mode → Load unpacked, or `install.sh --chrome` |
+| Browser       | Asset                                                                                                                                           | Install                                                                          |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Firefox       | [extension-browser-vectors-v2.xpi](https://github.com/hieudoanm/open.vectors/releases/download/latest/extension-browser-vectors-v2.xpi)         | `about:debugging` → Load Temporary Add-on, or `install.sh --firefox`             |
+| Chrome / Edge | [extension-browser-vectors-v3.zip](https://github.com/hieudoanm/open.vectors/releases/download/latest/extension-browser-vectors-v3.zip)         | `chrome://extensions` → Developer mode → Load unpacked, or `install.sh --chrome` |
+| Safari        | [extension-browser-vectors-safari.zip](https://github.com/hieudoanm/open.vectors/releases/download/latest/extension-browser-vectors-safari.zip) | Unpack and enable in Safari → Settings → Extensions                              |
 
-Unsigned `.crx` packages are also attached where the build runner has Chrome.
+Unsigned `.crx` and `.zip` packages for both manifest versions are also
+attached to the release.
 
 Right-click any PNG/JPEG on a page → **Convert to SVG (vectors)**.
 
