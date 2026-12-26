@@ -12,8 +12,10 @@ assets/
 ├── branding/images/   # extra raster brand images
 ├── demo/
 │   ├── svg/    # animated terminal demo (SMIL) + static terminal.svg frame
-│   ├── png/    # rendered frames — generated
-│   └── gif/    # demo.gif — generated
+│   ├── png/    # rendered frames + captured screenshots (converter, editor,
+│   │           #   before-after comparison)
+│   └── gif/    # demo.gif — pipeline animation built from real --debug-dir
+│               #   stage captures (quantize → segment → contour → SVG)
 ├── svg-to-png.sh    # every */svg/*.svg -> sibling */png/*.png (rsvg-convert)
 └── sync-assets.sh   # branding SVGs -> packages/landing/public (+ og.png, favicon.ico)
 ```

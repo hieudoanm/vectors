@@ -1,6 +1,6 @@
 # open.vectors
 
-[![CI](https://github.com/hieudoanm/open.vectors/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/open.vectors/actions/workflows/ci.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/hieudoanm/open.vectors/actions/workflows/ci-cli.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/open.vectors/actions/workflows/ci-cli.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Topics: `svg`, `vectorization`, `rust`, `cli`, `wasm`, `mcp`
 
@@ -8,7 +8,7 @@ Topics: `svg`, `vectorization`, `rust`, `cli`, `wasm`, `mcp`
 
 **Live demo:** <https://hieudoanm.github.io/open.vectors/>
 
-![vectors demo](assets/demo/gif/demo.gif)
+![vectors tracing pipeline — quantize, segment, contour, fit, emit](assets/demo/gif/demo.gif)
 
 **Turn PNG and JPEG images into clean SVG paths — and rasterize SVG back to PNG at any size — entirely offline.**
 
@@ -64,6 +64,8 @@ vectors runs one linear pipeline — raster → preprocess → segment → conto
 
 The inverse direction, SVG → PNG, parses the document with `resvg`, draws it straight into a straight-alpha buffer, and encodes it with `image`. Width and height are explicit flags, so the same binary can produce a 512 px icon or a 4096 px comparison raster.
 
+![Raster input next to the traced SVG re-rendered at the same size](assets/demo/png/before-after.png)
+
 ## Features
 
 ### Tracing
@@ -83,6 +85,10 @@ The inverse direction, SVG → PNG, parses the document with `resvg`, draws it s
 - **Library** — `trace`, `to_svg`, `Raster`, `TraceConfig`, and `SvgOptions`; `VectorImage` is SVG-independent so another serializer is additive.
 - **Web app** — a Next.js landing page with an in-browser converter that runs the same tracer compiled to WebAssembly; conversion happens entirely client-side.
 - **SVG editor** — a local browser editor at `/editor/` for opening or tracing SVG, dragging shapes, managing layers, editing geometry/paint/markup, and exporting clean SVG.
+
+![In-browser converter — original PNG beside the traced result, byte counts included](assets/demo/png/converter.png)
+
+![Local SVG editor — layers, canvas, geometry, paint and markup panels](assets/demo/png/editor.png)
 
 ### SVG → PNG
 
@@ -185,6 +191,8 @@ vectors [OPTIONS] [INPUT] [OUTPUT]
 The output extension decides the format: PNG/JPEG input traces to `.svg`, while a
 `.png` output rasterizes the result (and is the only valid output for an SVG
 input). Omit the output path to print SVG to stdout.
+
+![vectors CLI — trace to SVG, rasterize to PNG, serve over HTTP](assets/demo/png/terminal.png)
 
 | Flag                                  | What it does                                                            |
 | ------------------------------------- | ----------------------------------------------------------------------- |
@@ -293,7 +301,6 @@ its own README and `AGENTS.md` with build and contribution notes.
 - **Logo and icon conversion** — recover editable SVG paths from screenshots, exports, or legacy raster assets.
 - **Asset pipelines** — deterministic conversion in CI or a build step, with a committed baseline guarding quality.
 - **Design tooling** — trace, simplify, and re-render icons at any size without a hosted service.
-- **Cartographic assets** — download clean country/world SVGs or hexagon-cartogram variants for illustrations, dashboards, and print.
 - **Agent workflows** — expose the tracer to an MCP client, or call the HTTP API from another service.
 - **Learning computer vision** — a compact, testable implementation of segmentation, contour tracing, and curve fitting.
 
